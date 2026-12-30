@@ -88,5 +88,5 @@ function buildPrompt(d){return `你是我的新年夢想行動教練，請使用
 $('sample').addEventListener('click',()=>{$('goal').value='學習新技能';$('custom').value='學會製作 AI 短影音，每週完成一個小作品';$('deadline').value='三個月';$('hours').value='每週1–2小時';$('obstacle').value='不知道從哪裡開始，也擔心時間不夠';$('pace').value='輕鬆慢慢來';status('已帶入範例，可以依自己的情況修改。');});
 form.addEventListener('submit',e=>{e.preventDefault();$('result').value=buildPrompt({goal:$('custom').value.trim()||$('goal').value,deadline:$('deadline').value,hours:$('hours').value,obstacle:$('obstacle').value.trim(),pace:$('pace').value});status('提示詞已產生，請複製後貼到 ChatGPT。');$('result').focus();});
 $('copy').addEventListener('click',async()=>{const t=$('result');if(!t.value.trim()){status('請先產生提示詞。');return;}try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t.value);}else{t.focus();t.select();t.setSelectionRange(0,t.value.length);if(!document.execCommand('copy'))throw Error('copy');}status('已複製提示詞！');}catch{t.focus();t.select();t.setSelectionRange(0,t.value.length);status('無法自動複製，請長按選取文字或按 Ctrl+C 複製。');}});
-$('reset').addEventListener('click',()=>{form.reset();$('result').value='';$('status').textContent='已重新填寫。';$('goal').focus();});
+$('reset').addEventListener('click',()=>{HTMLFormElement.prototype.reset.call(form);$('result').value='';$('status').textContent='已重新填寫。';$('goal').focus();});
 </script></body></html>
